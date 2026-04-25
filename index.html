@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Producto - Práctica Fetch</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #e8f0fe;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #5f6368;
+            font-weight: 400;
+        }
+
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            display: block;
+            margin: 20px 0;
+        }
+
+        button:hover {
+            background-color: #1557b0;
+        }
+
+        ol {
+            background-color: #f8f9fa;
+            padding: 20px 40px;
+            border-radius: 8px;
+            border-left: 5px solid #1a73e8;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Especificaciones del Producto</h1>
+        <h2 id="nombre_producto">Cargando producto...</h2>
+
+        <button id="boton_cargar">Mostrar Especificaciones</button>
+
+        <ol id="lista_propiedades">
+        </ol>
+    </div>
+
+    <script>
+        document.getElementById("boton_cargar").addEventListener("click", cargarDatosProducto);
+
+        function cargarDatosProducto() {
+            const lista = document.getElementById("lista_propiedades");
+            const titulo = document.getElementById("nombre_producto");
+
+            lista.innerHTML = "";
+
+            fetch('assets/producto.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Error al cargar el archivo JSON");
+                    }
+                    return response.json();
+                })
+                .then(producto => {
+                    titulo.textContent = producto.nombre;
+                    for (const [clave, valor] of Object.entries(producto)) {
+                        if (clave !== "nombre") {
+                            let listItem = document.createElement("li");
+                            let claveFormateada = clave.replace("_", " ").toUpperCase();
+                            listItem.textContent = claveFormateada + ": " + valor;
+                            listItem.setAttribute("style", "margin-bottom: 8px; color: #333;");
+                            lista.appendChild(listItem);
+                        }
+                    }
+                }).catch(error => {
+                    console.error("Hubo un problema con la petición fetch:", error);
+                    titulo.textContent = "Error al cargar los datos.";
+                });
+        }
+    </script>
+</body>
+
+</html>
