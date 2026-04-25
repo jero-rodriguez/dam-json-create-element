@@ -1,0 +1,14 @@
+{
+    "nombre": "Portátil Gaming Pro X15",
+    "marca": "TechMaster",
+    "procesador": "Intel Core i9-13900H",
+    "memoria_ram": "32GB DDR5 5200MHz",
+    "almacenamiento": "2TB NVMe PCIe 4.0",
+    "tarjeta_grafica": "NVIDIA GeForce RTX 4080 12GB GDDR6",
+    "pantalla": "15.6 pulgadas QHD 240Hz",
+    "sistema_operativo": "Windows 11 Home",
+    "bateria": "99Wh con carga rápida",
+    "conectividad": "Wi-Fi 6E, Bluetooth 5.3",
+    "peso": "2.3 kg",
+    "precio": "2.499€"
+  }
